@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fd54d98f-b0e5-4f12-b9dc-013370505fbc" name="Changes" comment="" />
+    <list default="true" id="fd54d98f-b0e5-4f12-b9dc-013370505fbc" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -27,7 +29,8 @@
     "Node.js.index.js.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "git-widget-placeholder": "master",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
     "last_opened_file_path": "C:/Users/AnisurSk/WebstormProjects/Account/accounting-project",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -79,7 +82,8 @@
       <workItem from="1756135810000" duration="24000" />
       <workItem from="1757087462276" duration="932000" />
       <workItem from="1757145455571" duration="144000" />
-      <workItem from="1757349257726" duration="6151000" />
+      <workItem from="1757349257726" duration="8951000" />
+      <workItem from="1757521211565" duration="1223000" />
     </task>
     <servers />
   </component>
