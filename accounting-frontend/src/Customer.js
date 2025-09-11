@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 function Customer() {
   const [customers, setCustomers] = useState([]);
-  const [form, setForm] = useState({ name: '', email: '', phone: '', address: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', address: '', pincode: '' });
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -30,7 +30,7 @@ function Customer() {
         });
       if (!res.ok) throw new Error((await res.json()).message);
       setSuccess(editingId ? 'Customer updated!' : 'Customer added!');
-      setForm({ name: '', email: '', phone: '', address: '' });
+      setForm({ name: '', email: '', phone: '', address: '', pincode: '' });
       setEditingId(null);
       fetchCustomers();
     } catch (err) {
@@ -39,7 +39,7 @@ function Customer() {
   };
 
   const handleEdit = customer => {
-    setForm({ name: customer.name, email: customer.email, phone: customer.phone, address: customer.address });
+    setForm({ name: customer.name, email: customer.email, phone: customer.phone, address: customer.address, pincode: customer.pincode });
     setEditingId(customer.id);
     setError(''); setSuccess('');
   };
@@ -83,8 +83,9 @@ function Customer() {
         <input name="email" placeholder="Email" value={form.email} onChange={handleChange} required type="email" />
         <input name="phone" placeholder="Phone" value={form.phone} onChange={handleChange} />
         <textarea name="address" placeholder="Address" value={form.address} onChange={handleChange} rows={2} />
+        <input name="pincode" placeholder="Pin Code" value={form.pincode} onChange={handleChange} />
         <button type="submit">{editingId ? 'Update' : 'Add'} Customer</button>
-        {editingId && <button type="button" onClick={() => { setEditingId(null); setForm({ name: '', email: '', phone: '', address: '' }); }}>Cancel</button>}
+        {editingId && <button type="button" onClick={() => { setEditingId(null); setForm({ name: '', email: '', phone: '', address: '', pincode: '' }); }}>Cancel</button>}
         {error && <div style={{ color: 'red', marginTop: 8 }}>{error}</div>}
         {success && <div style={{ color: 'green', marginTop: 8 }}>{success}</div>}
       </form>
@@ -95,6 +96,7 @@ function Customer() {
             <th>Email</th>
             <th>Phone</th>
             <th>Address</th>
+            <th>Pin Code</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -105,6 +107,7 @@ function Customer() {
               <td>{c.email}</td>
               <td>{c.phone}</td>
               <td>{c.address}</td>
+              <td>{c.pincode}</td>
               <td>
                 <button className="edit-btn" onClick={() => handleEdit(c)}>Edit</button>
                 <button className="delete-btn" onClick={() => handleDelete(c.id)}>Delete</button>
@@ -118,4 +121,3 @@ function Customer() {
 }
 
 export default Customer;
-

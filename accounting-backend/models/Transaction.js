@@ -1,9 +1,11 @@
 const Transaction = (sequelize, DataTypes) => {
   const Transaction = sequelize.define('Transaction', {
-    amount: { type: DataTypes.FLOAT, allowNull: false },
-    type: { type: DataTypes.ENUM('income', 'expense'), allowNull: false },
     description: { type: DataTypes.STRING },
-    date: { type: DataTypes.DATE, defaultValue: DataTypes.NOW }
+    date: { type: DataTypes.DATE, defaultValue: DataTypes.NOW },
+    customerName: { type: DataTypes.STRING, allowNull: false },
+    items: { type: DataTypes.INTEGER, allowNull: true },
+    rate: { type: DataTypes.FLOAT, allowNull: true },
+    total: { type: DataTypes.FLOAT, allowNull: true }
   });
   return Transaction;
 };

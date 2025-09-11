@@ -1,11 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
-const { sequelize } = require('./models');
-const User = require('./models/User');
-const Transaction = require('./models/Transaction');
-const Report = require('./models/Report');
-const { Customer } = require('./models');
+const { sequelize, User, Transaction, Report, Customer } = require('./models');
 const bcrypt = require('bcrypt');
 const nodemailer = require('nodemailer');
 const crypto = require('crypto');
@@ -48,11 +44,17 @@ app.delete('/api/users/:id', async (req, res) => {
 
 // Transaction CRUD
 app.get('/api/transactions', async (req, res) => {
-  const transactions = await Transaction.findAll();
+  const { customerName } = req.query;
+  const where = customerName ? { customerName } : {};
+  const transactions = await Transaction.findAll({ where });
   res.json(transactions);
 });
 app.post('/api/transactions', async (req, res) => {
-  const transaction = await Transaction.create(req.body);
+  let { description, date, customerName, items, rate, total } = req.body;
+  if (items && rate) {
+    total = items * rate;
+  }
+  const transaction = await Transaction.create({ description, date, customerName, items, rate, total });
   res.json(transaction);
 });
 app.put('/api/transactions/:id', async (req, res) => {
@@ -155,10 +157,14 @@ app.post('/api/login', async (req, res) => {
   const { email, password } = req.body;
   try {
     const user = await User.findOne({ where: { email } });
+    console.log('Login attempt for email:', email);
     if (!user) {
+      console.log('User not found');
       return res.status(401).json({ message: 'Invalid email or password' });
     }
+    console.log('User found:', user.email);
     const isMatch = await bcrypt.compare(password, user.password);
+    console.log('Password match:', isMatch);
     if (!isMatch) {
       return res.status(401).json({ message: 'Invalid email or password' });
     }
